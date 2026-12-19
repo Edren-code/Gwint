@@ -10,6 +10,7 @@ namespace Gwint.Controllers
         private static int _totalScore = 0;
         private static List<string> _playedCards = new List<string>();
         private static List<Card> _currentDeck = new List<Card>();
+        private static int _enemyScore = 0;
 
         private static List<Card> _deck = new List<Card>
         {
@@ -51,22 +52,78 @@ namespace Gwint.Controllers
             return View("Index");
         }
 
-        [HttpPost]
-        public IActionResult SelectFaction(string faction)
-        {
-            // Фильтруем общую колоду _deck, оставляя только карты нужной фракции
-            _currentDeck = _deck.Where(c => c.Faction == faction).ToList();
+        /* [HttpPost]
+         public IActionResult SelectFaction(string faction)
+         {
+             // Фильтруем общую колоду _deck, оставляя только карты нужной фракции
+             _currentDeck = _deck.Where(c => c.Faction == faction).ToList();
 
-            // Очищаем счёт и сыгранные карты при смене колоды
+             // Очищаем счёт и сыгранные карты при смене колоды
+             _totalScore = 0;
+             _playedCards.Clear();
+
+             ViewBag.Score = _totalScore;
+             ViewBag.PlayedCards = _playedCards;
+             ViewBag.Deck = _currentDeck; // Передаём отфильтрованные карты на экран
+
+             return View("Index");
+         }
+        */
+        [HttpPost]
+        public IActionResult SelectFactionsis(string faction)
+        {
+            // Сбрасываем старый счёт и сыгранные карты перед сборкой новой колоды
             _totalScore = 0;
+            _enemyScore = 0;
             _playedCards.Clear();
 
-            ViewBag.Score = _totalScore;
-            ViewBag.PlayedCards = _playedCards;
-            ViewBag.Deck = _currentDeck; // Передаём отфильтрованные карты на экран
+            // Направляем игрока на уникальную страницу выбранной фракции
+            if (faction == "North")
+            {
+                return RedirectToAction("North");
+            }
+            else if (faction == "Nilfgaard")
+            {
+                return RedirectToAction("Nilfgaard");
+            }
+            else if (faction == "Monsters")
+            {
+                return RedirectToAction("Monsters");
+            }
+            else if (faction == "Scoiatael") // Без апострофа!
+            {
+                return RedirectToAction("Scoiatael");
+            }
 
-            return View("Index");
+            return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public IActionResult North()
+        {
+            ViewBag.Cards = _deck.Where(c => c.Faction == "North").ToList();
+            return View();
+        }
+
+
+        // Страница самого игрового стола (создай файл Views/Home/GameBoard.cshtml)
+        [HttpGet]
+        public IActionResult GameBoard()
+        {
+            ViewBag.Score = _totalScore;
+            ViewBag.EnemyScore = _enemyScore;
+            ViewBag.PlayedCards = _playedCards;
+            ViewBag.Deck = _currentDeck;
+
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Faction()
+        {
+            return View();
+        }
+
 
         public IActionResult Privacy()
         {

@@ -1,0 +1,23 @@
+﻿<div class="text-center mt-5">
+    <h4>Выберите фракцию:</h4>
+
+    <form method="post" asp-action="SelectFactionsis" class="d-inline">
+        <input type="hidden" name="faction" value="North" />
+        <button type="submit" class="btn btn-primary">🛡️ Королевства Севера</button>
+    </form>
+
+    <form method="post" asp-action="SelectFactionsis" class="d-inline">
+        <input type="hidden" name="faction" value="Nilfgaard" />
+        <button type="submit" class="btn btn-dark">☀️ Нильфгаард</button>
+    </form>
+
+    <form method="post" asp-action="SelectFactionsis" class="d-inline">
+        <input type="hidden" name="faction" value="Monsters" />
+        <button type="submit" class="btn btn-danger">👹 Чудовища</button>
+    </form>
+
+    <form method="post" asp-action="SelectFactionsis" class="d-inline">
+        <input type="hidden" name="faction" value="Scoiatael" />
+        <button type="submit" class="btn btn-success">🏹 Скоя'таэли</button>
+    </form>
+</div>

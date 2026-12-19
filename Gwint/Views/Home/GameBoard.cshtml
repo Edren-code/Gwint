@@ -1,0 +1,46 @@
+﻿<div class="text-center mt-5">
+    <h1>Прототип Гвинта: Кликер</h1>
+
+
+    <!-- Выводим общий счёт из коробки ViewBag -->
+    <h2 class="my-4">Общий счёт: <span class="text-primary">@ViewBag.Score</span></h2>
+
+    <!-- Если был клик и выпали очки, показываем сколько именно прибавилось -->
+    @if (ViewBag.LastDrop != null)
+    {
+        <p class="text-success fw-bold">+@ViewBag.LastDrop очков за ход!</p>
+    }
+
+    @foreach (var card in ViewBag.Deck)
+    {
+        <form method="post" asp-action="PlayCard" class="d-inline">
+            <input type="hidden" name="points" value="@card.Points" />
+            <input type="hidden" name="cardName" value="@card.Name" />
+            <input type="hidden" name="Image" value="@card.Image" />
+
+        
+            @if (ViewBag.PlayedCards != null && ViewBag.PlayedCards.Contains(card.Name))
+            {
+                <button type="submit" class="btn btn-secondary p-1" style="width: 115px;" disabled>
+                    <img src="/images/@card.Image" alt="@card.Name" style="width: 100px; height: 140px; object-fit: cover; opacity: 0.5;" />
+                    <div class="mt-1 fw-bold text-truncate">@card.Name</div>
+                    <small class="d-block text-light">Сыграно</small>
+                </button>
+            }
+
+            else
+            {
+                <!-- ИНАЧЕ (если ещё не играли) — рисуем обычную активную кнопку -->
+                <button type="submit" class="btn btn-warning p-1">
+                    <!-- Путь начинается со слэша / — это означает корень папки wwwroot -->
+                    <img src="/images/@card.Image" alt="@card.Name" style="width: 100px; height: 140px; object-fit: cover;" />
+                    <div class="mt-1 fw-bold">@card.Name (+@card.Points)</div>
+                </button>
+
+            }
+        </form>
+    }
+    <form asp-action="NewRound">
+        <button type="submit" class="btn btn-danger mt-4">Новый раунд</button>
+    </form>
+</div>
